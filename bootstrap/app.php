@@ -9,12 +9,17 @@ return Application::configure(basePath: dirname(__DIR__))
         App\Providers\FortifyServiceProvider::class,
     ])
     ->withRouting(
+
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
+
+            // APPUNTI PUNTO 10 INIZIO ///////////////////////////////////////////////////////////////////////////////////
+                 'admin' => \App\Http\Middleware\AdminMiddleware::class,
+            // FINE APPUNTI PUNTO 10////////////////////////////////////////////////////////////////////////////////////
             'auth' => \App\Http\Middleware\Authenticate::class,
             'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         ]);
