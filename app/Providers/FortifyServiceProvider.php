@@ -1,6 +1,11 @@
 <?php
 
+
+// VEDI APPUNTI PUNTO 16 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 namespace App\Providers;
+
+
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
@@ -12,6 +17,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Fortify;
+use App\Actions\Fortify\AuthenticateUser; // Devo aggiungere questo 
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -29,6 +35,7 @@ class FortifyServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Fortify::createUsersUsing(CreateNewUser::class);
+        Fortify::authenticateUsing(new AuthenticateUser, '__invoke'); // Devo aggiungere questo VEDI APPUNTI PUNTO 20 lo devo istanziare 
         Fortify::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
@@ -60,3 +67,9 @@ class FortifyServiceProvider extends ServiceProvider
         });
     }
 }
+
+
+// Poi dobbiamo modificare la registrazione quindi il CreateNewUser.php VEDI APPUNTI PUNTO 17
+
+
+// FINE APPUNTI PUNTO 16 /////////////////////////////////////////////////////////////////////////////////////////////////////////////

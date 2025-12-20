@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
 
             // APPUNTI PUNTO 10 INIZIO ///////////////////////////////////////////////////////////////////////////////////
-                 'admin' => \App\Http\Middleware\AdminMiddleware::class,
+                 'admin' => \App\Http\Middleware\AdminMiddleware::class, // Dopo vedi web.php PUNTO 11 APPUNTI
             // FINE APPUNTI PUNTO 10////////////////////////////////////////////////////////////////////////////////////
             'auth' => \App\Http\Middleware\Authenticate::class,
             'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,

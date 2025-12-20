@@ -72,6 +72,10 @@ class UserController extends Controller
         return back()->with('message', 'Changed successfully');
     }
 
+
+    //APPUNTI PUNTO 12 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
     public function changeImg(Request $request)
     {
         if (!$user = Auth::user()) {
@@ -87,17 +91,26 @@ class UserController extends Controller
         }
 
         // retrieve uploaded image
+        // 1   Qua si prende il file nuovo dal form, quello che ho caricato io dopo calcola md5
         $newImage = $request->file('avatar');
 
         // calculate hash
 
         // UNSECURE with md5
-        $newImageHash = md5_file($newImage);
+        // 2   Dopo preso il file ne calcola md5,e va a finire in newImageHash
+        //  $newImageHash = md5_file($newImage); QUESTO NON VA BENE è DA CAMBIARE !!!IMPORTANTE!!!
 
-        // SECURE with sha56
-        // $newImageHash = hash_file('sha256', $newImage);
+        // SECURE with sha56 ALGORITMO GIUSTO DA UTILIZZARE !!!IMPORTANTE!!!
+        // Quindi il mio image hash lo calcoliamo  con SHA 256 
+        // Ci sono anche sha1 SCONSIGLIATISSIMO
+        // sha512  --  sha384 -- sha256 SICURI  
+
+        $newImageHash = hash_file('sha256', $newImage);
 
         // compare hash
+        // 3  Poi lo confronta se questo hash è uguale a user avatar,lui per trovare la corrispondenza con il file realmente caricato, ache il nome del file a quel HASH
+        // Siccome questo confronto avviene proprio per verificare l'uguaglianza succede che l'hash che si trova in newImageHash è uguale a user avatar l'hash che ho come immagine del profilo, mi dira "Image not update same" ossia sono le stesse
+        // Quindi dobbiamo cambiare ALGORITMO
         if ($newImageHash == $user->avatar) {
             return redirect()->back()->with('message', 'Image not updated, same');
         }
@@ -115,7 +128,14 @@ class UserController extends Controller
         $user->save();
 
         return redirect()->back()->with('message', 'Image updated');
+
+        // 4 Alla fine lanciamo il comando php artisan config:publish hashing e avremo il file hashing.php
+        // VADO SU FILE hashing.php
     }
+
+    //FINE APPUNTI PUNTO 12 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7
+
 
     public function download(Request $request)
     {
