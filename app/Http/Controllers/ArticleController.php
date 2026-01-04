@@ -27,16 +27,28 @@ class ArticleController extends Controller
 
     public function search(Request $request)
     {
-        // UNSECURE
-        $articles = Article::whereRaw("title like '%{$request->search}%'")->get();
 
-        // SECURE
-        // $articles = Article::where('title', 'LIKE', "%{$request->search}%")
-        //                     ->orWhere('content', 'LIKE', "%{$request->search}%")
-        //                     ->get();
+    //---------APPUNTI PUNTO 22-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+       
+
+        //APPUNTI  PUNTO 22  --> ("title like '%{$request->search}%'") <-- Questo crea molti problemi, è da evitare, quindi l'aver messo direttamente l'input esterno nella  QUERY e non averlo validato..ecc
+        //  // UNSECURE
+        //  $articles = Article::where("title like '%{$request->search}%'")->get();
+        
+
+        // SECURE APPUNTI PUNTO 22 VERSIONE CORRETTA, USANDO ORM, PERCHE L' ORM riesce a capire se i valori che gli arrivano è un valore corretto, se non è corretto , fa l'escape e li cerca
+
+        $validatedData = $request->validate(['search' => 'required|string|max:255']); // Consigliato, per far entrare dei parametri selezionati e non sono stati eseguiti, grazie a l'ORM
+
+         $articles = Article::where('title', 'LIKE', "%{$request->search}%")
+                             ->orWhere('content', 'LIKE', "%{$request->search}%")
+                             ->get();
 
         return view('articles.index', compact('articles'));
     }
+
+    // FINE APPUNTI PUNTO
+    //  22 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     // UNSECURE
     public function show(Article $article, Request $request)
